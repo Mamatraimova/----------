@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Туулган күнүң менен 🎂</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+
+      background: linear-gradient(
+        135deg,
+        #ff9a9e,
+        #fad0c4,
+        #fbc2eb,
+        #a6c1ee
+      );
+
+      background-size: 400% 400%;
+      animation: bg 10s ease infinite;
+    }
+
+    @keyframes bg {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      padding: 70px 20px;
+    }
+
+    .gift {
+      font-size: 90px;
+      animation: gift 1.5s infinite alternate;
+    }
+
+    @keyframes gift {
+      from {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      to {
+        transform: translateY(-15px) rotate(5deg);
+      }
+    }
+
+    h1 {
+      color: white;
+      font-size: 45px;
+      margin: 20px 0;
+
+      text-shadow: 0 5px 15px rgba(0,0,0,.2);
+
+      animation: title 2s infinite alternate;
+    }
+
+    @keyframes title {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+    #message {
+      max-width: 650px;
+      margin: 20px auto;
+
+      color: white;
+      font-size: 22px;
+      line-height: 1.6;
+
+      animation: message 1s ease;
+    }
+
+    @keyframes message {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 16px 30px;
+
+      border: none;
+      border-radius: 40px;
+
+      background: white;
+      color: #ff4081;
+
+      font-size: 20px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .cake {
+      display: none;
+      font-size: 110px;
+      margin-top: 20px;
+
+      animation: cake 1s infinite alternate;
+    }
+
+    @keyframes cake {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* Шарлар */
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      font-size: 65px;
+
+      animation: balloon 8s linear infinite;
+    }
+
+    .b1 {
+      left: 5%;
+      animation-delay: 1s;
+    }
+
+    .b2 {
+      left: 25%;
+      animation-delay: 3s;
+    }
+
+    .b3 {
+      left: 50%;
+      animation-delay: 0s;
+    }
+
+    .b4 {
+      left: 75%;
+      animation-delay: 2s;
+    }
+
+    .b5 {
+      left: 90%;
+      animation-delay: 4s;
+    }
+
+    @keyframes balloon {
+      0% {
+        bottom: -150px;
+        transform: rotate(-10deg);
+      }
+
+      50% {
+        transform: rotate(10deg);
+      }
+
+      100% {
+        bottom: 110%;
+        transform: rotate(-10deg);
+      }
+    }
+
+    /* Жылдыздар */
+
+    .star {
+      position: absolute;
+      color: white;
+      font-size: 25px;
+
+      animation: star 2s infinite alternate;
+    }
+
+    .s1 {
+      top: 10%;
+      left: 15%;
+    }
+
+    .s2 {
+      top: 20%;
+      right: 15%;
+    }
+
+    .s3 {
+      top: 60%;
+      left: 10%;
+    }
+
+    .s4 {
+      top: 70%;
+      right: 10%;
+    }
+
+    @keyframes star {
+      from {
+        opacity: .2;
+        transform: scale(.7);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.5);
+      }
+    }
+
+    /* Конфетти */
+
+    .confetti {
+      position: absolute;
+      top: -30px;
+      z-index: 20;
+
+      font-size: 25px;
+
+      animation: fall 4s linear forwards;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(0) rotate(0);
+      }
+
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    /* Телефон */
+
+    @media (max-width: 600px) {
+
+      .container {
+        padding-top: 60px;
+      }
+
+      .gift {
+        font-size: 70px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      #message {
+        font-size: 18px;
+      }
+
+      .cake {
+        font-size: 85px;
+      }
+
+      button {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Шарлар -->
+
+  <div class="balloon b1">🎈</div>
+  <div class="balloon b2">🎈</div>
+  <div class="balloon b3">🎈</div>
+  <div class="balloon b4">🎈</div>
+  <div class="balloon b5">🎈</div>
+
+
+  <!-- Жылдыздар -->
+
+  <div class="star s1">✨</div>
+  <div class="star s2">⭐</div>
+  <div class="star s3">✨</div>
+  <div class="star s4">⭐</div>
+
+
+  <!-- Негизги бөлүк -->
+
+  <div class="container">
+
+    <div class="gift">
+      🎁
+    </div>
+
+    <h1>
+      Туулган күнүң менен! 🎉
+    </h1>
+
+    <p id="message">
+      Сага бир сюрприз даярдалды! 💝
+    </p>
+
+    <button id="surpriseBtn" onclick="openSurprise()">
+      🎀 Сюрпризди ачуу
+    </button>
+
+    <div class="cake" id="cake">
+      🎂
+    </div>
+
+  </div>
+
+
+  <!-- 🎵 Музыка -->
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <script>
+
+    function openSurprise() {
+
+      // Музыканы иштетүү
+      const music = document.getElementById("music");
+
+      music.play().catch(() => {
+        console.log("Музыканы ойнотуу үчүн баскычты басуу керек.");
+      });
+
+
+      // Куттуктоо
+      document.getElementById("message").innerHTML = `
+        Бүгүн сенин өзгөчө күнүң! 🎂✨
+        <br><br>
+
+        Жаңы жашың сага көптөгөн кубаныч,
+        ийгилик жана сонун көз ирмемдерди алып келсин.
+        Ар бир кыялың орундалып,
+        жүзүңдөн жылмаюу кетпесин! 💖
+
+        <br><br>
+
+        Туулган күнүң менен! 🎉🎈
+      `;
+
+
+      // Тортту көрсөтүү
+      document.getElementById("cake").style.display = "block";
+
+
+      // Кнопканы жок кылуу
+      document.getElementById("surpriseBtn").remove();
+
+
+      // Конфетти
+      createConfetti();
+
+    }
+
+
+    function createConfetti() {
+
+      const emojis = [
+        "🎉",
+        "🎊",
+        "✨",
+        "💖",
+        "⭐",
+        "🌟",
+        "🎈"
+      ];
+
+
+      for (let i = 0; i < 100; i++) {
+
+        const confetti =
+          document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.innerHTML =
+          emojis[
+            Math.floor(
+              Math.random() * emojis.length
+            )
+          ];
+
+
+        confetti.style.left =
+          Math.random() * 100 + "%";
+
+
+        confetti.style.animationDuration =
+          (Math.random() * 3 + 2) + "s";
+
+
+        confetti.style.fontSize =
+          (Math.random() * 20 + 15) + "px";
+
+
+        document.body.appendChild(confetti);
+
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
